@@ -202,6 +202,24 @@ code {
 .steps li.current { color: var(--text); font-weight: 600; }
 .steps li.current::before { border-color: var(--text); }
 
+/* Download */
+.status .actions { justify-content: center; margin: 0 0 2rem; }
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  display: grid;
+  gap: 0.6rem;
+}
+.notes li {
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+}
+.notes li strong { color: var(--text); }
+
 /* Footer */
 .footer {
   padding: 3rem 1.5rem 4rem;
