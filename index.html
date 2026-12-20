@@ -26,14 +26,14 @@
     <nav class="nav-links">
       <a href="#principles">Principles</a>
       <a href="#system">The system</a>
-      <a href="#status">Status</a>
+      <a href="#download">Download</a>
       <a href="https://github.com/xeeonos/core">GitHub</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <span class="badge">In development · test page</span>
+      <span class="badge">Stable · a new version every two weeks</span>
       <h1 class="visually-hidden">XeeonOS</h1>
       <picture class="hero-logo">
         <source srcset="assets/xeeonos-scritta-chiara.svg" media="(prefers-color-scheme: dark)">
@@ -45,7 +45,7 @@
         if something goes wrong, and stays as clean as on day one.
       </p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/xeeonos/core">Follow development</a>
+        <a class="button primary" href="#download">Download</a>
         <a class="button" href="#system">How it works</a>
       </div>
     </section>
@@ -106,18 +106,23 @@
       </div>
     </section>
 
-    <section id="status" class="section status">
-      <h2>Project status</h2>
+    <section id="download" class="section status">
+      <h2>Download</h2>
       <p>
-        XeeonOS is experimental and not yet ready for daily use.
-        There are no downloads yet: development happens in the open on GitHub.
+        XeeonOS installs from a small network image: start it from a USB
+        stick, and the installer downloads the newest system of the channel
+        you choose, checks its signature and installs it.
       </p>
-      <ol class="steps">
-        <li class="done">Base system, A/B updates, recovery</li>
-        <li class="done">GNOME desktop and extensions</li>
-        <li class="current">Testing on real computers</li>
-        <li>First public release</li>
-      </ol>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/xeeonos/core/releases/latest">Stable</a>
+        <a class="button" href="https://github.com/xeeonos/core/releases">Testing</a>
+      </div>
+      <ul class="notes">
+        <li><strong>Stable</strong>: fixed versions, after a round on testing. The right choice for everyday use.</li>
+        <li><strong>Testing</strong>: what comes next, new features and Arch Linux snapshots first.</li>
+        <li>Needs a 64-bit (x86-64) PC with UEFI, and an internet connection during installation.</li>
+        <li>Each release has a <code>SHA256SUMS</code> file signed with the XeeonOS key.</li>
+      </ul>
     </section>
   </main>
 
