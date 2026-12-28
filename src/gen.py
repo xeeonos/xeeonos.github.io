@@ -146,7 +146,8 @@ def home(T):
 
 <section class="band"><div class="narrow">
 <h2 class="mid">{br(T['arch_h'])}</h2>
-<p class="sub">{e(T['arch_p'])}</p></div></section>
+<p class="sub">{e(T['arch_p'])}</p>
+<div class="hero-cta"><a class="btn ghost" href="guide.html#architecture">{e(T['arch_cta'])} ›</a></div></div></section>
 
 <section class="band night"><div class="narrow">
 <h2 class="big">{e(T['cta_h'])}</h2>
@@ -184,6 +185,61 @@ def features(T):
 {''.join(rows)}"""
 
 
+# the names of the parts, the same in every language (T["tech"]["parts"] says what each one is)
+PARTS = ["Arch Linux", "Linux", "systemd-boot, UKI, Secure Boot", "erofs, dm-verity", "Btrfs, LUKS2", "systemd-sysupdate, GnuPG", "systemd-sysext", "GNOME, Wayland",
+         "PipeWire", "NetworkManager", "nftables", "scx_lavd (sched_ext)", "zram, systemd-oomd", "xctl (Rust)", "mkosi, GitHub Actions"]
+
+
+def architecture(T):
+    """The technical part at the end of the guide."""
+    t = T["tech"]
+
+    def blocks(items):
+        return "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in items)
+
+    def head(k):
+        sub = f'<p class="sub">{e(t[k + "_p"])}</p>' if k + "_p" in t else ""
+        return f'<div class="narrow"><h2 class="mid">{e(t[k + "_h"])}</h2>{sub}</div>'
+
+    def points(items):
+        return "".join(f"<div><h3>{e(a)}</h3><p class=mute>{e(b)}</p></div>" for a, b in items)
+
+    def zone(k):
+        title, sub, items = t[k]
+        return f'<div class="zone {k}"><h3>{e(title)}</h3><p>{e(sub)}</p><ul>{blocks(items)}</ul></div>'
+
+    disk = "".join(f'<li class="p{i}"><b>{e(a)}</b><i>{e(size)}</i><span>{e(b)}</span></li>' for i, (a, size, b) in enumerate(t["disk"]))
+    parts = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in zip(t["parts"], PARTS, strict=True))
+    return f"""<section class="band alt" id="architecture"><div class="narrow">
+<p class="eyebrow">{e(t['name'])}</p>
+<h2 class="big">{e(t['h'])}</h2>
+<p class="sub">{e(t['lead'])}</p></div></section>
+
+<section class="band">{head("map")}
+<div class="wrap"><div class="map">{zone("sys")}{zone("data")}
+<div class="zone base"><h3>{e(t['base'][0])}</h3><ul>{blocks(t['base'][1])}</ul></div></div></div></section>
+
+<section class="band alt">{head("disk")}
+<div class="wrap"><ul class="disk">{disk}</ul><div class="points three">{points(t['disk_pts'])}</div></div></section>
+
+<section class="band night">{head("boot")}
+<div class="wrap"><ol class="flow">{blocks(t['boot'])}</ol></div></section>
+
+<section class="band">{head("upd")}
+<div class="wrap"><ol class="flow">{blocks(t['upd'])}</ol>
+<div class="ends"><div class="ok"><h3>{e(t['ok'][0])}</h3><p>{e(t['ok'][1])}</p></div><div class="ko"><h3>{e(t['ko'][0])}</h3><p>{e(t['ko'][1])}</p></div></div></div></section>
+
+<section class="band alt">{head("in")}
+<div class="wrap"><div class="points three">{points(t['in_pts'])}</div></div></section>
+
+<section class="band">{head("build")}
+<div class="wrap"><ol class="flow">{blocks(t['build'])}</ol></div></section>
+
+<section class="band alt">{head("parts")}
+<div class="narrow"><dl class="parts">{parts}</dl>
+<div class="hero-cta"><a class="btn ghost" href="{REPO}">{e(t['src'])} ›</a></div></div></section>"""
+
+
 def download(T):
     reqs = "".join(f'<div><div class="k">{e(a)}</div><p class=mute>{e(b)}</p></div>' for a, b in T["reqs"])
     steps = "".join(f'<article class="tile"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in T["steps"])
@@ -206,6 +262,8 @@ def download(T):
 
 def guide(T):
     idx = "".join(f'<a href="#{tid}"><b>{e(h)}</b><span>{e(p.split(". ")[0])}.</span></a>' for tid, h, p, _ in T["topics"])
+    t = T["tech"]
+    idx += f'<a href="#architecture"><b>{e(t["name"])}</b><span>{e(t["h"])}</span></a>'
     out = []
     for tid, h, p, cmds in T["topics"]:
         if cmds:
@@ -219,7 +277,9 @@ def guide(T):
 <h1 class="big">{e(T['guide_h'])}</h1>
 <p class="sub">{e(T['guide_lead'])}</p></div>
 <div class="wrap"><div class="gidx">{idx}</div></div></section>
-<section class="band" style="padding-top:24px"><div class="wrap">{''.join(out)}</div></section>"""
+<section class="band" style="padding-top:24px"><div class="wrap">{''.join(out)}</div></section>
+
+{architecture(T)}"""
 
 
 L = {f: importlib.import_module(m) for f, m in LANGS}
