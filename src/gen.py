@@ -191,7 +191,7 @@ def download(T):
 <h1 style="font-size:clamp(36px,7vw,88px)">{e(T['dl_h'])}</h1>
 <p class="lead">{e(T['dl_lead'])}</p>
 <div class="wrap"><div class="choose">
-<article class="tile"><span class="badge">{e(T['stable_badge'])}</span><h3>{e(T['stable_h'])} · 27</h3><p>{e(T['stable_p'])}</p><a class="btn" href="{REPO}/releases/latest">{e(T['stable_btn'])}</a></article>
+<article class="tile"><span class="badge">{e(T['stable_badge'])}</span><h3>{e(T['stable_h'])} · 27</h3><p>{e(T['stable_p'])}</p><div class="get-row"><a class="btn" href="{REPO}/releases/latest">{e(T['stable_btn'])}</a><a href="{REPO}/releases/latest/download/SHA256SUMS">{e(T['checksum'])}</a></div></article>
 <article class="tile"><span class="badge">{e(T['testing_badge'])}</span><h3>{e(T['testing_h'])}</h3><p>{e(T['testing_p'])}</p><a class="btn" href="{REPO}/releases">{e(T['testing_btn'])}</a></article>
 </div></div>
 <div style="height:72px"></div>
