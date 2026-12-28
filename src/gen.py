@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the XeeonOS website: one folder per language, four pages each. Usage: python3 src/gen.py [output folder]"""
-import html, importlib, os, sys
+import html, importlib, os, re, sys
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(SRC, "..")
@@ -260,8 +260,13 @@ def download(T):
 <div class="wrap"><div class="steps">{steps}</div></div></section>"""
 
 
+def first(p):
+    """The first sentence of a text."""
+    return re.split(r"(?<=[.?!]) ", p)[0]
+
+
 def guide(T):
-    idx = "".join(f'<a href="#{tid}"><b>{e(h)}</b><span>{e(p.split(". ")[0])}.</span></a>' for tid, h, p, _ in T["topics"])
+    idx = "".join(f'<a href="#{tid}"><b>{e(h)}</b><span>{e(first(p))}</span></a>' for tid, h, p, _ in T["topics"])
     t = T["tech"]
     idx += f'<a href="#architecture"><b>{e(t["name"])}</b><span>{e(t["h"])}</span></a>'
     out = []
