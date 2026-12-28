@@ -10,7 +10,7 @@ ext_note="Extension",
 
 # home
 home_title="XeeonOS 27: made for every day",
-hero_tag="Made for every day.",
+hero_tag='Love at first sight, guaranteed.',
 hero_lead="A simple, fast operating system with immutable updates and automatic rollback.",
 hero_cta2="Explore features",
 upd_eyebrow="Updates",
