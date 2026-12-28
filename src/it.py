@@ -90,7 +90,7 @@ feats=[('desktop',
  ('sharing',
   'Condivisione',
   'Manda file a chi ti sta vicino.',
-  'Click destro su un file e scegli Condividi. Computer e telefoni vicini compaiono in una finestra: scegline uno e continua a '
+  'Clic destro su un file e scegli Condividi. Computer e telefoni vicini compaiono in una finestra: scegline uno e continua a '
   'lavorare mentre il file viene inviato.',
   [('Compatibilità totale con LocalSend:', "invia e ricevi da iPhone, Android, Windows e Mac con l'app gratuita LocalSend."),
    ('Dispositivi fidati:', 'ricorda i dispositivi di cui ti fidi e ricevi da loro senza accettare la proposta di trasferimento.'),
