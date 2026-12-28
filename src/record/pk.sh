@@ -1,0 +1,3 @@
+sed -i 's/^#\?ParallelDownloads.*/ParallelDownloads = 12/' /etc/pacman.conf
+for i in 1 2 3; do pacman -S --needed --noconfirm --disable-download-timeout $(cat /tmp/pk | grep -vE "bolt|vulkan-(intel|nouveau)|intel-media") base-devel xdotool ffmpeg gst-plugins-good gst-plugin-pipewire gst-plugins-bad gst-plugins-ugly gst-libav pipewire wireplumber pipewire-pulse networkmanager polkit upower python-dbusmock python-gobject glibc-locales adwaita-fonts papers loupe gnome-text-editor gnome-calendar gnome-clocks gnome-weather gnome-software firefox gnome-music gnome-maps qrencode cargo python-nautilus && break; done >/lab/pk.log 2>&1
+pacman -Q gnome-shell mutter gnome-control-center; tail -3 /lab/pk.log

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · XeeonOS</title>
+<meta name="description" content="A simple, fast operating system with immutable updates and automatic rollback.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://xeeonos.github.io/en/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XeeonOS">
+<meta property="og:title" content="Guide · XeeonOS">
+<meta property="og:description" content="A simple, fast operating system with immutable updates and automatic rollback.">
+<meta property="og:url" content="https://xeeonos.github.io/en/guide.html">
+<meta property="og:image" content="https://xeeonos.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/xeeonos-icona.svg" type="image/svg+xml">
+<link rel="icon" href="../img/xeeonos-icona-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/xeeonos-icona-256x256.png">
+<link rel="alternate" hreflang="en" href="https://xeeonos.github.io/en/guide.html"><link rel="alternate" hreflang="it" href="https://xeeonos.github.io/it/guide.html"><link rel="alternate" hreflang="de" href="https://xeeonos.github.io/de/guide.html"><link rel="alternate" hreflang="fr" href="https://xeeonos.github.io/fr/guide.html"><link rel="alternate" hreflang="es" href="https://xeeonos.github.io/es/guide.html"><link rel="alternate" hreflang="pt-BR" href="https://xeeonos.github.io/pt-br/guide.html"><link rel="alternate" hreflang="x-default" href="https://xeeonos.github.io/en/guide.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="logo" href="index.html" aria-label="XeeonOS"><img class="l" src="../img/xeeonos-scritta-scura.svg" alt="XeeonOS" width="110" height="19"><img class="d" src="../img/xeeonos-scritta-chiara.svg" alt="XeeonOS" width="110" height="19"></a>
+<nav class="links"><a href="index.html">Home</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="guide.html" aria-current=page>Guide</a></nav>
+<details class="lang"><summary aria-label="Language">English ▾</summary><ul><li><a href="../en/guide.html" hreflang="en" aria-current=true>English</a></li><li><a href="../it/guide.html" hreflang="it">Italiano</a></li><li><a href="../de/guide.html" hreflang="de">Deutsch</a></li><li><a href="../fr/guide.html" hreflang="fr">Français</a></li><li><a href="../es/guide.html" hreflang="es">Español</a></li><li><a href="../pt-br/guide.html" hreflang="pt-BR">Português (Brasil)</a></li></ul></details>
+<a class="btn small" href="download.html">Download</a>
+</div></header>
+<main>
+<section class="band alt"><div class="narrow">
+<h1 class="big">Get to know XeeonOS.</h1>
+<p class="sub">Short answers to the things people ask first. Everything can be done in Settings; the commands are there if you prefer a terminal.</p></div>
+<div class="wrap"><div class="gidx"><a href="#first"><b>The first start</b><span>Choose your language, keyboard, time zone and account.</span></a><a href="#updates"><b>Updates</b><span>Settings checks for updates every day and tells you when a new version is ready.</span></a><a href="#channels"><b>Stable or testing</b><span>Stable is for every day.</span></a><a href="#apps"><b>Installing apps</b><span>Open Software to find and install apps.</span></a><a href="#extensions"><b>Extensions</b><span>Settings &gt; System &gt; Extensions shows what is installed and what is available for your version.</span></a><a href="#sharing"><b>Sharing files</b><span>Turn on the Sharing extension, then right-click a file and choose Share.</span></a><a href="#back"><b>Going back</b><span>A snapshot of your settings and files is taken before every update.</span></a><a href="#recovery"><b>Recovery</b><span>Choose Recovery in the boot menu, or Settings &gt; System &gt; Startup &amp; Recovery.</span></a><a href="#encryption"><b>Disk password</b><span>Without a disk password, a stolen disk can be read.</span></a><a href="#help"><b>Getting help</b><span>Settings &gt; System &gt; Startup &amp; Recovery &gt; Create a Report saves everything needed to look into a problem.</span></a></div></div></section>
+<section class="band" style="padding-top:24px"><div class="wrap"><section class="topic" id="first"><div><h2>The first start</h2><p>Choose your language, keyboard, time zone and account. XeeonOS then installs the apps you picked, such as Firefox.</p></div><div></div></section><section class="topic" id="updates"><div><h2>Updates</h2><p>Settings checks for updates every day and tells you when a new version is ready. Install it or restart into it from the notification or from Settings.</p></div><div><pre><span class="p">$</span> xctl update --check  <span class="c"># is there a new version?</span>
+<span class="p">$</span> sudo xctl update     <span class="c"># download and install it</span>
+<span class="p">$</span> xctl status          <span class="c"># what is running now</span></pre></div></section><section class="topic" id="channels"><div><h2>Stable or testing</h2><p>Stable is for every day. Testing gets new features first. You can switch in both directions: you move when the other channel has a newer build.</p></div><div><pre><span class="p">$</span> xctl channel                   <span class="c"># show the channel</span>
+<span class="p">$</span> sudo xctl channel set testing  <span class="c"># move to testing</span></pre></div></section><section class="topic" id="apps"><div><h2>Installing apps</h2><p>Open Software to find and install apps. They update on their own and stay separate from the system.</p></div><div></div></section><section class="topic" id="extensions"><div><h2>Extensions</h2><p>Settings &gt; System &gt; Extensions shows what is installed and what is available for your version. Turn one on and it is ready after a restart.</p></div><div><pre><span class="p">$</span> xctl extensions list                  <span class="c"># installed and available</span>
+<span class="p">$</span> sudo xctl extensions enable printing  <span class="c"># turn one on</span></pre></div></section><section class="topic" id="sharing"><div><h2>Sharing files</h2><p>Turn on the Sharing extension, then right-click a file and choose Share. Incoming files ask first and land in Downloads.</p></div><div></div></section><section class="topic" id="back"><div><h2>Going back</h2><p>A snapshot of your settings and files is taken before every update. If a new version does not suit you, go back to the previous one.</p></div><div><pre><span class="p">$</span> sudo xctl rollback  <span class="c"># start the previous version</span></pre></div></section><section class="topic" id="recovery"><div><h2>Recovery</h2><p>Choose Recovery in the boot menu, or Settings &gt; System &gt; Startup &amp; Recovery. From there: go back, reinstall, open a terminal or erase everything.</p></div><div><pre><span class="p">$</span> sudo xctl recovery  <span class="c"># restart into Recovery</span></pre></div></section><section class="topic" id="encryption"><div><h2>Disk password</h2><p>Without a disk password, a stolen disk can be read. Turn it on to protect your files, and keep the recovery key somewhere safe.</p></div><div><pre><span class="p">$</span> sudo xctl encryption on      <span class="c"># add a password and a recovery key</span>
+<span class="p">$</span> sudo xctl encryption tpm on  <span class="c"># let the security chip unlock it</span></pre></div></section><section class="topic" id="help"><div><h2>Getting help</h2><p>Settings &gt; System &gt; Startup &amp; Recovery &gt; Create a Report saves everything needed to look into a problem. Attach it to a new issue on GitHub.</p></div><div><pre><span class="p">$</span> sudo xctl report  <span class="c"># save a report in your home folder</span></pre></div></section></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Explore</b><a href="index.html">Home</a><a href="features.html">Features</a></div>
+<div><b>Get started</b><a href="download.html">Download</a><a href="guide.html">Guide</a></div>
+<div><b>Project</b><a href="https://github.com/xeeonos/core">Source code</a><a href="https://github.com/xeeonos/core/issues">Report a problem</a><a href="https://github.com/xeeonos/core/releases">Release notes</a></div>
+<div><img src="../img/xeeonos-icona.svg" alt="" width="32" height="32"></div>
+<p class="fine">XeeonOS · Based on Arch Linux<br>XeeonOS is an independent project and is not affiliated with Arch Linux or the GNOME Foundation. Linux® is the registered trademark of Linus Torvalds.</p>
+</div></footer>
+<script src="../site.js" defer></script>
+</body>
+</html>

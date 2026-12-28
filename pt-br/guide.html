@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia · XeeonOS</title>
+<meta name="description" content="Um sistema operacional simples e rápido, com atualizações imutáveis e rollback automático.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://xeeonos.github.io/pt-br/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XeeonOS">
+<meta property="og:title" content="Guia · XeeonOS">
+<meta property="og:description" content="Um sistema operacional simples e rápido, com atualizações imutáveis e rollback automático.">
+<meta property="og:url" content="https://xeeonos.github.io/pt-br/guide.html">
+<meta property="og:image" content="https://xeeonos.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/xeeonos-icona.svg" type="image/svg+xml">
+<link rel="icon" href="../img/xeeonos-icona-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/xeeonos-icona-256x256.png">
+<link rel="alternate" hreflang="en" href="https://xeeonos.github.io/en/guide.html"><link rel="alternate" hreflang="it" href="https://xeeonos.github.io/it/guide.html"><link rel="alternate" hreflang="de" href="https://xeeonos.github.io/de/guide.html"><link rel="alternate" hreflang="fr" href="https://xeeonos.github.io/fr/guide.html"><link rel="alternate" hreflang="es" href="https://xeeonos.github.io/es/guide.html"><link rel="alternate" hreflang="pt-BR" href="https://xeeonos.github.io/pt-br/guide.html"><link rel="alternate" hreflang="x-default" href="https://xeeonos.github.io/en/guide.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="logo" href="index.html" aria-label="XeeonOS"><img class="l" src="../img/xeeonos-scritta-scura.svg" alt="XeeonOS" width="110" height="19"><img class="d" src="../img/xeeonos-scritta-chiara.svg" alt="XeeonOS" width="110" height="19"></a>
+<nav class="links"><a href="index.html">Início</a><a href="features.html">Recursos</a><a href="download.html">Baixar</a><a href="guide.html" aria-current=page>Guia</a></nav>
+<details class="lang"><summary aria-label="Idioma">Português (Brasil) ▾</summary><ul><li><a href="../en/guide.html" hreflang="en">English</a></li><li><a href="../it/guide.html" hreflang="it">Italiano</a></li><li><a href="../de/guide.html" hreflang="de">Deutsch</a></li><li><a href="../fr/guide.html" hreflang="fr">Français</a></li><li><a href="../es/guide.html" hreflang="es">Español</a></li><li><a href="../pt-br/guide.html" hreflang="pt-BR" aria-current=true>Português (Brasil)</a></li></ul></details>
+<a class="btn small" href="download.html">Baixar</a>
+</div></header>
+<main>
+<section class="band alt"><div class="narrow">
+<h1 class="big">Conheça o XeeonOS.</h1>
+<p class="sub">Respostas curtas para as primeiras dúvidas. Tudo pode ser feito nas Configurações; os comandos estão aqui se você preferir um terminal.</p></div>
+<div class="wrap"><div class="gidx"><a href="#first"><b>O primeiro início</b><span>Escolha idioma, teclado, fuso horário e conta.</span></a><a href="#updates"><b>Atualizações</b><span>As Configurações procuram atualizações todo dia e avisam quando uma nova versão está pronta.</span></a><a href="#channels"><b>Stable ou testing</b><span>Stable é para todo dia.</span></a><a href="#apps"><b>Instalar apps</b><span>Abra o Programas para encontrar e instalar apps.</span></a><a href="#extensions"><b>Extensões</b><span>Configurações &gt; Sistema &gt; Extensões mostra o que está instalado e o que está disponível para sua versão.</span></a><a href="#sharing"><b>Compartilhar arquivos</b><span>Ative a extensão Compartilhamento, depois clique com o botão direito num arquivo e escolha Compartilhar.</span></a><a href="#back"><b>Voltar atrás</b><span>Antes de cada atualização é criado um snapshot das suas configurações e arquivos.</span></a><a href="#recovery"><b>Recuperação</b><span>Escolha Recovery no menu de inicialização, ou Configurações &gt; Sistema &gt; Inicialização e recuperação.</span></a><a href="#encryption"><b>Senha do disco</b><span>Sem senha do disco, um disco roubado pode ser lido.</span></a><a href="#help"><b>Pedir ajuda</b><span>Configurações &gt; Sistema &gt; Inicialização e recuperação &gt; Criar um relatório salva tudo o que é preciso para investigar um problema.</span></a></div></div></section>
+<section class="band" style="padding-top:24px"><div class="wrap"><section class="topic" id="first"><div><h2>O primeiro início</h2><p>Escolha idioma, teclado, fuso horário e conta. Depois o XeeonOS instala os apps que você escolheu, como o Firefox.</p></div><div></div></section><section class="topic" id="updates"><div><h2>Atualizações</h2><p>As Configurações procuram atualizações todo dia e avisam quando uma nova versão está pronta. Instale ou reinicie pela notificação ou pelas Configurações.</p></div><div><pre><span class="p">$</span> xctl update --check  <span class="c"># há uma nova versão?</span>
+<span class="p">$</span> sudo xctl update     <span class="c"># baixar e instalar</span>
+<span class="p">$</span> xctl status          <span class="c"># o que está rodando agora</span></pre></div></section><section class="topic" id="channels"><div><h2>Stable ou testing</h2><p>Stable é para todo dia. Testing recebe as novidades primeiro. Dá para trocar nos dois sentidos: você muda quando o outro canal tem uma build mais nova.</p></div><div><pre><span class="p">$</span> xctl channel                   <span class="c"># mostrar o canal</span>
+<span class="p">$</span> sudo xctl channel set testing  <span class="c"># mudar para testing</span></pre></div></section><section class="topic" id="apps"><div><h2>Instalar apps</h2><p>Abra o Programas para encontrar e instalar apps. Eles se atualizam sozinhos e ficam separados do sistema.</p></div><div></div></section><section class="topic" id="extensions"><div><h2>Extensões</h2><p>Configurações &gt; Sistema &gt; Extensões mostra o que está instalado e o que está disponível para sua versão. Ative uma e ela fica pronta após reiniciar.</p></div><div><pre><span class="p">$</span> xctl extensions list                  <span class="c"># instaladas e disponíveis</span>
+<span class="p">$</span> sudo xctl extensions enable printing  <span class="c"># ativar uma</span></pre></div></section><section class="topic" id="sharing"><div><h2>Compartilhar arquivos</h2><p>Ative a extensão Compartilhamento, depois clique com o botão direito num arquivo e escolha Compartilhar. Arquivos recebidos perguntam antes e chegam em Downloads.</p></div><div></div></section><section class="topic" id="back"><div><h2>Voltar atrás</h2><p>Antes de cada atualização é criado um snapshot das suas configurações e arquivos. Se uma nova versão não agradar, volte para a anterior.</p></div><div><pre><span class="p">$</span> sudo xctl rollback  <span class="c"># iniciar a versão anterior</span></pre></div></section><section class="topic" id="recovery"><div><h2>Recuperação</h2><p>Escolha Recovery no menu de inicialização, ou Configurações &gt; Sistema &gt; Inicialização e recuperação. Dali: voltar, reinstalar, abrir um terminal ou apagar tudo.</p></div><div><pre><span class="p">$</span> sudo xctl recovery  <span class="c"># reiniciar na recuperação</span></pre></div></section><section class="topic" id="encryption"><div><h2>Senha do disco</h2><p>Sem senha do disco, um disco roubado pode ser lido. Ative-a para proteger seus arquivos e guarde a chave de recuperação em local seguro.</p></div><div><pre><span class="p">$</span> sudo xctl encryption on      <span class="c"># senha e chave de recuperação</span>
+<span class="p">$</span> sudo xctl encryption tpm on  <span class="c"># o chip de segurança desbloqueia o disco</span></pre></div></section><section class="topic" id="help"><div><h2>Pedir ajuda</h2><p>Configurações &gt; Sistema &gt; Inicialização e recuperação &gt; Criar um relatório salva tudo o que é preciso para investigar um problema. Anexe-o a uma nova issue no GitHub.</p></div><div><pre><span class="p">$</span> sudo xctl report  <span class="c"># salvar um relatório na sua pasta pessoal</span></pre></div></section></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Explorar</b><a href="index.html">Início</a><a href="features.html">Recursos</a></div>
+<div><b>Começar</b><a href="download.html">Baixar</a><a href="guide.html">Guia</a></div>
+<div><b>Projeto</b><a href="https://github.com/xeeonos/core">Código-fonte</a><a href="https://github.com/xeeonos/core/issues">Relatar um problema</a><a href="https://github.com/xeeonos/core/releases">Notas da versão</a></div>
+<div><img src="../img/xeeonos-icona.svg" alt="" width="32" height="32"></div>
+<p class="fine">XeeonOS · Baseado no Arch Linux<br>O XeeonOS é um projeto independente e não é afiliado ao Arch Linux nem à GNOME Foundation. Linux® é marca registrada de Linus Torvalds.</p>
+</div></footer>
+<script src="../site.js" defer></script>
+</body>
+</html>

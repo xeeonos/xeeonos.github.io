@@ -1,0 +1,4 @@
+#!/bin/bash
+# run script.py as alex, collect the shots
+rm -rf /home/alex/.cache/shots; cp /lab/drv.py /tmp/drv.py
+/lab/a env PYTHONPATH=/lab python3 "$@"; mkdir -p /lab/s; mv /home/alex/.cache/shots/* /lab/s/ 2>/dev/null; true
