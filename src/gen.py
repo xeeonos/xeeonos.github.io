@@ -188,7 +188,7 @@ def download(T):
     reqs = "".join(f'<div><div class="k">{e(a)}</div><p class=mute>{e(b)}</p></div>' for a, b in T["reqs"])
     steps = "".join(f'<article class="tile"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in T["steps"])
     return f"""<section class="hero get">
-<h1 style="font-size:clamp(44px,7vw,88px)">{e(T['dl_h'])}</h1>
+<h1 style="font-size:clamp(36px,7vw,88px)">{e(T['dl_h'])}</h1>
 <p class="lead">{e(T['dl_lead'])}</p>
 <div class="wrap"><div class="choose">
 <article class="tile"><span class="badge">{e(T['stable_badge'])}</span><h3>{e(T['stable_h'])} · 27</h3><p>{e(T['stable_p'])}</p><a class="btn" href="{REPO}/releases/latest">{e(T['stable_btn'])}</a></article>
@@ -201,10 +201,7 @@ def download(T):
 <div class="wrap"><div class="points" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));text-align:center">{reqs}</div></div></section>
 
 <section class="band alt"><div class="narrow"><h2 class="big">{e(T['steps_h'])}</h2></div>
-<div class="wrap"><div class="steps">{steps}</div></div></section>
-
-<section class="band night"><div class="narrow"><h2 class="big">{e(T['verify_h'])}</h2>
-<p class="sub">{e(T['verify_p'])}</p></div></section>"""
+<div class="wrap"><div class="steps">{steps}</div></div></section>"""
 
 
 def guide(T):
