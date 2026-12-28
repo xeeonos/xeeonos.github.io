@@ -51,14 +51,7 @@ def nav(T, folder, page, idx):
 
 
 def foot(T):
-    n = T["nav"]
-    return f"""<footer class="foot"><div class="wrap">
-<div><b>{e(T['foot_cols'][0])}</b><a href="index.html">{e(n[0])}</a><a href="features.html">{e(n[1])}</a></div>
-<div><b>{e(T['foot_cols'][1])}</b><a href="download.html">{e(n[2])}</a><a href="guide.html">{e(n[3])}</a></div>
-<div><b>{e(T['foot_cols'][2])}</b><a href="{REPO}">{e(T['foot_links'][0])}</a><a href="{REPO}/issues">{e(T['foot_links'][1])}</a><a href="{REPO}/releases">{e(T['foot_links'][2])}</a></div>
-<div><img src="../img/xeeonos-icona.svg" alt="" width="32" height="32"></div>
-<p class="fine">{e(T['foot_fine'])}</p>
-</div></footer>"""
+    return f'<footer class="foot"><p class="wrap">{e(T["foot_fine"])}</p></footer>'
 
 
 def page(T, folder, name, idx, title, body):

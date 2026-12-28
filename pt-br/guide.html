@@ -40,13 +40,7 @@
 <span class="p">$</span> sudo xctl extensions enable printing  <span class="c"># ativar uma</span></pre></div></section><section class="topic" id="sharing"><div><h2>Compartilhar arquivos</h2><p>Ative a extensão Compartilhamento, depois clique com o botão direito num arquivo e escolha Compartilhar. Arquivos recebidos perguntam antes e chegam em Downloads.</p></div><div></div></section><section class="topic" id="back"><div><h2>Voltar atrás</h2><p>Antes de cada atualização é criado um snapshot das suas configurações e arquivos. Se uma nova versão não agradar, volte para a anterior.</p></div><div><pre><span class="p">$</span> sudo xctl rollback  <span class="c"># iniciar a versão anterior</span></pre></div></section><section class="topic" id="recovery"><div><h2>Recuperação</h2><p>Escolha Recovery no menu de inicialização, ou Configurações &gt; Sistema &gt; Inicialização e recuperação. Dali: voltar, reinstalar, abrir um terminal ou apagar tudo.</p></div><div><pre><span class="p">$</span> sudo xctl recovery  <span class="c"># reiniciar na recuperação</span></pre></div></section><section class="topic" id="encryption"><div><h2>Senha do disco</h2><p>Sem senha do disco, um disco roubado pode ser lido. Ative-a para proteger seus arquivos e guarde a chave de recuperação em local seguro.</p></div><div><pre><span class="p">$</span> sudo xctl encryption on      <span class="c"># senha e chave de recuperação</span>
 <span class="p">$</span> sudo xctl encryption tpm on  <span class="c"># o chip de segurança desbloqueia o disco</span></pre></div></section><section class="topic" id="help"><div><h2>Pedir ajuda</h2><p>Configurações &gt; Sistema &gt; Inicialização e recuperação &gt; Criar um relatório salva tudo o que é preciso para investigar um problema. Anexe-o a uma nova issue no GitHub.</p></div><div><pre><span class="p">$</span> sudo xctl report  <span class="c"># salvar um relatório na sua pasta pessoal</span></pre></div></section></div></section>
 </main>
-<footer class="foot"><div class="wrap">
-<div><b>Explorar</b><a href="index.html">Início</a><a href="features.html">Recursos</a></div>
-<div><b>Começar</b><a href="download.html">Baixar</a><a href="guide.html">Guia</a></div>
-<div><b>Projeto</b><a href="https://github.com/xeeonos/core">Código-fonte</a><a href="https://github.com/xeeonos/core/issues">Relatar um problema</a><a href="https://github.com/xeeonos/core/releases">Notas da versão</a></div>
-<div><img src="../img/xeeonos-icona.svg" alt="" width="32" height="32"></div>
-<p class="fine">O XeeonOS é um projeto independente e não é afiliado ao Arch Linux nem à GNOME Foundation. Linux® é marca registrada de Linus Torvalds.</p>
-</div></footer>
+<footer class="foot"><p class="wrap">O XeeonOS é um projeto independente e não é afiliado ao Arch Linux nem à GNOME Foundation. Linux® é marca registrada de Linus Torvalds.</p></footer>
 <script src="../site.js" defer></script>
 </body>
 </html>

@@ -40,13 +40,7 @@
 <span class="p">$</span> sudo xctl extensions enable printing  <span class="c"># turn one on</span></pre></div></section><section class="topic" id="sharing"><div><h2>Sharing files</h2><p>Turn on the Sharing extension, then right-click a file and choose Share. Incoming files ask first and land in Downloads.</p></div><div></div></section><section class="topic" id="back"><div><h2>Going back</h2><p>A snapshot of your settings and files is taken before every update. If a new version does not suit you, go back to the previous one.</p></div><div><pre><span class="p">$</span> sudo xctl rollback  <span class="c"># start the previous version</span></pre></div></section><section class="topic" id="recovery"><div><h2>Recovery</h2><p>Choose Recovery in the boot menu, or Settings &gt; System &gt; Startup &amp; Recovery. From there: go back, reinstall, open a terminal or erase everything.</p></div><div><pre><span class="p">$</span> sudo xctl recovery  <span class="c"># restart into Recovery</span></pre></div></section><section class="topic" id="encryption"><div><h2>Disk password</h2><p>Without a disk password, a stolen disk can be read. Turn it on to protect your files, and keep the recovery key somewhere safe.</p></div><div><pre><span class="p">$</span> sudo xctl encryption on      <span class="c"># add a password and a recovery key</span>
 <span class="p">$</span> sudo xctl encryption tpm on  <span class="c"># let the security chip unlock it</span></pre></div></section><section class="topic" id="help"><div><h2>Getting help</h2><p>Settings &gt; System &gt; Startup &amp; Recovery &gt; Create a Report saves everything needed to look into a problem. Attach it to a new issue on GitHub.</p></div><div><pre><span class="p">$</span> sudo xctl report  <span class="c"># save a report in your home folder</span></pre></div></section></div></section>
 </main>
-<footer class="foot"><div class="wrap">
-<div><b>Explore</b><a href="index.html">Home</a><a href="features.html">Features</a></div>
-<div><b>Get started</b><a href="download.html">Download</a><a href="guide.html">Guide</a></div>
-<div><b>Project</b><a href="https://github.com/xeeonos/core">Source code</a><a href="https://github.com/xeeonos/core/issues">Report a problem</a><a href="https://github.com/xeeonos/core/releases">Release notes</a></div>
-<div><img src="../img/xeeonos-icona.svg" alt="" width="32" height="32"></div>
-<p class="fine">XeeonOS is an independent project and is not affiliated with Arch Linux or the GNOME Foundation. Linux® is the registered trademark of Linus Torvalds.</p>
-</div></footer>
+<footer class="foot"><p class="wrap">XeeonOS is an independent project and is not affiliated with Arch Linux or the GNOME Foundation. Linux® is the registered trademark of Linus Torvalds.</p></footer>
 <script src="../site.js" defer></script>
 </body>
 </html>
