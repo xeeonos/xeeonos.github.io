@@ -57,7 +57,7 @@ def foot(T):
 <div><b>{e(T['foot_cols'][1])}</b><a href="download.html">{e(n[2])}</a><a href="guide.html">{e(n[3])}</a></div>
 <div><b>{e(T['foot_cols'][2])}</b><a href="{REPO}">{e(T['foot_links'][0])}</a><a href="{REPO}/issues">{e(T['foot_links'][1])}</a><a href="{REPO}/releases">{e(T['foot_links'][2])}</a></div>
 <div><img src="../img/xeeonos-icona.svg" alt="" width="32" height="32"></div>
-<p class="fine">{e(T['foot_based'])}<br>{e(T['foot_fine'])}</p>
+<p class="fine">{e(T['foot_fine'])}</p>
 </div></footer>"""
 
 
@@ -133,20 +133,14 @@ def illus(kind):
 
 
 def home(T):
-    stats = "".join(f"<div><b>{e(n)}</b><span>{e(l)}</span></div>" for n, l in T["upd_stats"])
     t = T["tiles"]
     tiles = (
-        f'<article class="tile w4"><h3>{e(t[0][0])}</h3><p>{e(t[0][1])}</p><div class="tile-pic"><div class="screen">{clip("workspace", ALT["workspace"])[0]}</div></div></article>'
-        f'<article class="tile w2 ink"><h3>{e(t[1][0])}</h3><p>{e(t[1][1])}</p><div class="swatches"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>'
-        f'<article class="tile w3"><h3>{e(t[2][0])}</h3><p>{e(t[2][1])}</p><div class="tile-pic">{shot("desktop-icons", ALT["desktop"], dark=False, size=(1280, 800))}</div></article>'
-        f'<article class="tile w3"><h3>{e(t[3][0])}</h3><p>{e(t[3][1])}</p><div class="tile-pic">{illus("extensions")}</div></article>'
+        f'<article class="tile w3"><h3>{e(t[0][0])}</h3><p>{e(t[0][1])}</p><div class="tile-pic">{shot("desktop-icons", ALT["desktop"], dark=False, size=(1280, 800))}</div></article>'
+        f'<article class="tile w3"><h3>{e(t[1][0])}</h3><p>{e(t[1][1])}</p><div class="tile-pic">{illus("extensions")}</div></article>'
     )
     sec = "".join(f"<div><h3>{e(a)}</h3><p class=mute>{e(b)}</p></div>" for a, b in T["sec_pts"])
-    fw = "".join(f"<div><h3>{e(a)}</h3><p class=mute>{e(b)}</p></div>" for a, b in T["fw_pts"])
     sh = "".join(f"<li><b>{e(a)}</b> {e(b)}</li>" for a, b in T["sh_pts"])
-    spd = "".join(f'<div><div class="k">{e(k)}</div><h3>{e(a)}</h3><p class=mute>{e(b)}</p></div>' for k, a, b in T["speed_pts"])
     d = T["ges_demos"]
-    langs = "".join(f'<span>{e(L[f].T["lang_name"])}</span>' for f, _ in LANGS)
     return f"""<section class="hero">
 <h1>XeeonOS 27</h1>
 <p class="tag">{e(T['hero_tag'])}</p>
@@ -159,8 +153,7 @@ def home(T):
 <p class="eyebrow">{e(T['upd_eyebrow'])}</p>
 <h2 class="big">{br(T['upd_h'])}</h2>
 <p class="sub">{e(T['upd_p'])}</p></div>
-<div class="wrap"><div class="pic slim">{illus('updates')}</div>
-<div class="stats">{stats}</div></div>
+<div class="wrap"><div class="pic slim">{illus('updates')}</div></div>
 </section>
 
 <section class="band alt"><div class="narrow"><h2 class="big">{br(T['bento_h'])}</h2></div>
@@ -174,14 +167,12 @@ def home(T):
 
 <section class="band night"><div class="narrow">
 <p class="eyebrow">{e(T['sec_eyebrow'])}</p>
-<h2 class="big">{br(T['sec_h'])}</h2>
-<p class="sub">{e(T['sec_p'])}</p></div>
+<h2 class="big">{br(T['sec_h'])}</h2></div>
 <div class="wrap"><div class="pair">{illus('security')}{shot("recovery", ALT["recovery"], cls="set")}</div><div class="points">{sec}</div></div></section>
 
 <section class="band fw"><div class="wrap"><div class="row">
 <div class="txt"><p class="eyebrow">{e(T['fw_eyebrow'])}</p><h2 class="big">{br(T['fw_h'])}</h2><p>{e(T['fw_p'])}</p></div>
-<div>{illus('firewall')}</div></div>
-<div class="points">{fw}</div></div></section>
+<div>{illus('firewall')}</div></div></div></section>
 
 <section class="band alt"><div class="wrap"><div class="row flip">
 <div class="txt"><p class="eyebrow">{e(T['sh_eyebrow'])} <span class="badge">{e(T['ext_note'])}</span></p><h2 class="big">{e(T['sh_h'])}</h2><p>{e(T['sh_p'])}</p><ul class="plain">{sh}</ul><p class="note">{e(T['sh_note'])}</p></div>
@@ -190,21 +181,14 @@ def home(T):
 <section class="band"><div class="narrow">
 <p class="eyebrow">{e(T['speed_eyebrow'])}</p>
 <h2 class="big">{br(T['speed_h'])}</h2>
-<p class="sub">{e(T['speed_p'])}</p></div>
-<div class="wrap"><div class="points">{spd}</div></div></section>
+<p class="sub">{e(T['speed_p'])}</p></div></section>
 
 <section class="band alt"><div class="narrow">
 <h2 class="mid">{br(T['arch_h'])}</h2>
 <p class="sub">{e(T['arch_p'])}</p></div></section>
 
-<section class="band"><div class="narrow">
-<h2 class="mid">{e(T['lang_h'])}</h2>
-<p class="sub">{e(T['lang_p'])}</p>
-<div class="langs">{langs}</div></div></section>
-
 <section class="band night"><div class="narrow">
 <h2 class="big">{e(T['cta_h'])}</h2>
-<p class="sub">{e(T['cta_p'])}</p>
 <div class="hero-cta"><a class="btn inv" href="download.html">{e(T['download'])}</a><a class="btn ghost" href="guide.html" style="color:#8fc0ff">{e(T['nav'][3])} ›</a></div>
 </div></section>"""
 
