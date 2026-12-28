@@ -126,6 +126,8 @@ def demo(name, pad, cap):
 def illus(kind):
     if kind == "scene":
         return f'<div class="screen">{clip("grow", ALT["grow"])[0]}</div>'
+    if kind == "icons":
+        return shot("desktop-icons", ALT["desktop"], dark=False, size=(1280, 800))
     if kind == "installer":
         return shot("installer", ALT[kind], dark=False, size=(1600, 1116))
     return shot(FILE.get(kind, kind), ALT[kind], cls="" if kind == "sharing" else "set",
@@ -133,14 +135,7 @@ def illus(kind):
 
 
 def home(T):
-    t = T["tiles"]
-    tiles = (
-        f'<article class="tile w3"><h3>{e(t[0][0])}</h3><p>{e(t[0][1])}</p><div class="tile-pic">{shot("desktop-icons", ALT["desktop"], dark=False, size=(1280, 800))}</div></article>'
-        f'<article class="tile w3"><h3>{e(t[1][0])}</h3><p>{e(t[1][1])}</p><div class="tile-pic">{illus("extensions")}</div></article>'
-    )
-    sec = "".join(f"<div><h3>{e(a)}</h3><p class=mute>{e(b)}</p></div>" for a, b in T["sec_pts"])
-    sh = "".join(f"<li><b>{e(a)}</b> {e(b)}</li>" for a, b in T["sh_pts"])
-    d = T["ges_demos"]
+    pillars = "".join(f'<article class="tile"><h3>{br(T[k + "_h"])}</h3><p>{e(T[k + "_p"])}</p></article>' for k in ("upd", "safe", "speed"))
     return f"""<section class="hero">
 <h1>XeeonOS 27</h1>
 <p class="tag">{e(T['hero_tag'])}</p>
@@ -150,70 +145,50 @@ def home(T):
 </section>
 
 <section class="band"><div class="narrow">
-<p class="eyebrow">{e(T['upd_eyebrow'])}</p>
-<h2 class="big">{br(T['upd_h'])}</h2>
-<p class="sub">{e(T['upd_p'])}</p></div>
-<div class="wrap"><div class="pic slim">{illus('updates')}</div></div>
-</section>
+<h2 class="big">{br(T['simple_h'])}</h2>
+<p class="sub">{e(T['simple_p'])}</p></div>
+<div class="wrap"><div class="pic">{illus('scene')}</div></div></section>
 
-<section class="band alt"><div class="narrow"><h2 class="big">{br(T['bento_h'])}</h2></div>
-<div class="wrap"><div class="bento">{tiles}</div></div></section>
+<section class="band alt"><div class="wrap"><div class="grid3 pillars">{pillars}</div></div></section>
 
 <section class="band"><div class="narrow">
-<p class="eyebrow">{e(T['ges_eyebrow'])}</p>
-<h2 class="big">{br(T['ges_h'])}</h2>
-<p class="sub">{e(T['ges_p'])}</p></div>
-<div class="wrap"><div class="demos">{demo("overview", "up", d[0])}{demo("workspace", "side", d[1])}</div></div></section>
-
-<section class="band night"><div class="narrow">
-<p class="eyebrow">{e(T['sec_eyebrow'])}</p>
-<h2 class="big">{br(T['sec_h'])}</h2></div>
-<div class="wrap"><div class="pair">{illus('security')}{shot("recovery", ALT["recovery"], cls="set")}</div><div class="points">{sec}</div></div></section>
-
-<section class="band fw"><div class="wrap"><div class="row">
-<div class="txt"><p class="eyebrow">{e(T['fw_eyebrow'])}</p><h2 class="big">{br(T['fw_h'])}</h2><p>{e(T['fw_p'])}</p></div>
-<div>{illus('firewall')}</div></div></div></section>
-
-<section class="band alt"><div class="wrap"><div class="row flip">
-<div class="txt"><p class="eyebrow">{e(T['sh_eyebrow'])} <span class="badge">{e(T['ext_note'])}</span></p><h2 class="big">{e(T['sh_h'])}</h2><p>{e(T['sh_p'])}</p><ul class="plain">{sh}</ul><p class="note">{e(T['sh_note'])}</p></div>
-<div>{illus('sharing')}</div></div></div></section>
-
-<section class="band"><div class="narrow">
-<p class="eyebrow">{e(T['speed_eyebrow'])}</p>
-<h2 class="big">{br(T['speed_h'])}</h2>
-<p class="sub">{e(T['speed_p'])}</p></div></section>
-
-<section class="band alt"><div class="narrow">
 <h2 class="mid">{br(T['arch_h'])}</h2>
 <p class="sub">{e(T['arch_p'])}</p></div></section>
 
 <section class="band night"><div class="narrow">
 <h2 class="big">{e(T['cta_h'])}</h2>
-<div class="hero-cta"><a class="btn inv" href="download.html">{e(T['download'])}</a><a class="btn ghost" href="guide.html" style="color:#8fc0ff">{e(T['nav'][3])} ›</a></div>
+<div class="hero-cta"><a class="btn inv" href="download.html">{e(T['download'])}</a><a class="btn ghost" href="features.html" style="color:#8fc0ff">{e(T['hero_cta2'])} ›</a></div>
 </div></section>"""
 
 
 def features(T):
-    toc = "".join(f'<a href="#{f[0]}">{e(n)}</a>' for f, n in zip(T["feats"], T["feat_toc"]))
+    toc = "".join(f'<a href="#{f[0]}">{e(f[1])}</a>' for f in T["feats"])
     rows = []
     for i, (fid, eyebrow, h, p, pts, kind) in enumerate(T["feats"]):
-        li = "".join(f"<li>{e(x)}</li>" for x in pts)
         band = " alt" if i % 2 else ""
+        if kind == "gesture":
+            d = T["ges_demos"]
+            rows.append(f"""<section class="band{band}" id="{fid}"><div class="narrow">
+<p class="eyebrow">{e(eyebrow)}</p><h2 class="big">{br(h)}</h2><p class="sub">{e(p)}</p></div>
+<div class="wrap"><div class="demos">{demo("overview", "up", d[0])}{demo("workspace", "side", d[1])}</div></div></section>""")
+            continue
         flip = " flip" if i % 2 else ""
-        badge = f' <span class="badge">{e(T["ext_note"])}</span>' if fid == "sharing" else ""
-        pic = (f'<div class="demos one">{demo("overview", "up", T["ges_demos"][0])}</div>' if kind == "gesture" else illus({"update": "updates"}.get(kind, kind)))
+        badge = note = ""
+        if fid == "sharing":
+            badge = f' <span class="badge">{e(T["ext_note"])}</span>'
+            ul = '<ul class="plain">' + "".join(f"<li><b>{e(a)}</b> {e(b)}</li>" for a, b in pts) + "</ul>"
+            note = f'<p class="note">{e(T["sh_note"])}</p>'
+        else:
+            ul = "<ul>" + "".join(f"<li>{e(x)}</li>" for x in pts) + "</ul>" if pts else ""
         rows.append(f"""<section class="band{band}" id="{fid}"><div class="wrap"><div class="row{flip}">
-<div class="txt"><p class="eyebrow">{e(eyebrow)}{badge}</p><h2>{e(h)}</h2><p>{e(p)}</p><ul>{li}</ul></div>
-<div>{pic}</div></div></div></section>""")
-    langs = "".join(f'<span>{e(L[f].T["lang_name"])}</span>' for f, _ in LANGS)
+<div class="txt"><p class="eyebrow">{e(eyebrow)}{badge}</p><h2>{br(h)}</h2><p>{e(p)}</p>{ul}{note}</div>
+<div>{illus({"update": "updates"}.get(kind, kind))}</div></div></div></section>""")
     return f"""<section class="band"><div class="narrow">
 <p class="eyebrow">XeeonOS 27</p>
 <h1 class="big">{e(T['feat_h'])}</h1>
 <p class="sub">{e(T['feat_lead'])}</p>
 <nav class="toc">{toc}</nav></div></section>
-{''.join(rows)}
-<section class="band night"><div class="narrow"><h2 class="big">{e(T['lang_h'])}</h2><p class="sub">{e(T['lang_p'])}</p>
-<div class="langs">{langs}</div></div></section>"""
+{''.join(rows)}"""
 
 
 def download(T):
