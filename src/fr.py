@@ -69,7 +69,7 @@ feats=[('desktop',
  ('recovery',
   'Récupération',
   'Un problème ? On peut revenir en arrière.',
-  'Retrouvez la version précédente, récupérez un instantané, réinstallez ou repartez de zéro. La récupération est déjà dans '
+  'Retrouvez la version précédente, restaurez un instantané, réinstallez ou repartez de zéro. La récupération est déjà dans '
   "l'ordinateur, la clé USB peut donc rester dans le tiroir.",
   [],
   'recovery'),
@@ -107,98 +107,107 @@ feats=[('desktop',
   'installer')],
 dl_title='Télécharger',
 dl_h='Obtenez XeeonOS 27.',
-dl_lead="Il vous faut juste une clé USB. L'installateur récupère la dernière version sur internet, vérifie qu'elle est authentique et l'installe.",
+dl_lead="Pour installer XeeonOS, il vous faut une clé USB. L'installateur télécharge depuis Internet la dernière version du canal choisi, vérifie sa signature et l'installe.",
 stable_badge='Recommandé',
 stable_h='Version stable',
-stable_p="La bonne pour presque tout le monde. Une nouvelle version ne sort que lorsqu'elle est prête.",
+stable_p="Recommandée pour un usage quotidien. Les nouvelles versions sont publiées uniquement à l'issue des tests.",
 stable_btn='Télécharger XeeonOS 27',
 checksum='Somme de contrôle SHA-256',
 testing_badge='Aperçu',
 testing_h='Version testing',
-testing_p='Les nouveautés arrivent ici en premier, et de temps en temps un bug aussi. Si vous aimez essayer avant les autres et nous aider à corriger, elle est pour vous.',
+testing_p="Reçoit les nouveautés plus tôt et plus souvent, mais peut contenir des erreurs. Elle s'adresse à ceux qui veulent les essayer et aider à les corriger.",
 testing_btn='Télécharger testing',
-req_h="Ce qu'il vous faut.",
+req_h='Configuration requise.',
 reqs=[('x86-64', 'PC 64 bits avec UEFI'),
  ('3 Go', 'de mémoire pour installer'),
  ('24 Go', "d'espace disque libre"),
  ('GPU', 'Intel, AMD ou NVIDIA avec Nouveau'),
  ('Internet', "pendant l'installation")],
-steps_h="Comment l'installer.",
-steps=[('Télécharger', "Prenez l'installateur de la version que vous avez choisie."),
- ('Préparer une clé USB', 'Avec Disques de GNOME, balenaEtcher ou dd. Si vous avez déjà Ventoy, ça marche aussi.'),
- ('Démarrer sur la clé', "Redémarrez l'ordinateur et choisissez la clé dans le menu de démarrage."),
- ('Installer', 'Prenez tout le disque, ou gardez à côté Windows ou le Linux que vous avez déjà.')],
+steps_h='Installation.',
+steps=[('Télécharger', "Téléchargez l'installateur du canal de votre choix."),
+ ('Préparer une clé USB',
+  "Écrivez l'image sur la clé USB avec Disques de GNOME, balenaEtcher ou dd. Vous pouvez aussi la copier sur une clé Ventoy."),
+ ('Démarrer sur la clé', "Redémarrez l'ordinateur et sélectionnez la clé USB dans le menu de démarrage."),
+ ('Installer',
+  "Suivez les instructions à l'écran. Vous pouvez utiliser tout le disque ou installer XeeonOS à côté de Windows ou d'un autre "
+  'Linux.')],
 guide_title='Guide',
-guide_h='Comment faire ?',
-guide_lead='Voici les réponses aux premières questions. Tout peut se faire dans les Paramètres, et si vous préférez le terminal, les commandes sont là aussi.',
+guide_h='Guide de XeeonOS.',
+guide_lead='Les opérations les plus courantes, expliquées étape par étape. Vous pouvez les effectuer dans les Paramètres ou, si vous préférez, dans un terminal avec les commandes indiquées.',
 topics=[('first',
   'Le premier démarrage',
-  "Choisissez la langue, le clavier et le fuseau horaire, puis créez votre compte. XeeonOS s'occupe du reste et installe aussi "
-  'les applis que vous avez choisies, comme Firefox.',
+  "Au premier démarrage, un assistant vous aide à configurer l'ordinateur. Sélectionnez la langue, le clavier et le fuseau "
+  'horaire, créez votre compte et choisissez les applis à installer, comme Firefox.',
   []),
  ('updates',
   'Mises à jour',
-  'XeeonOS cherche une nouvelle version chaque jour et vous prévient quand elle est prête. Installez-la depuis la notification '
-  'ou les Paramètres, puis redémarrez quand vous voulez.',
-  [('xctl update --check', 'une nouvelle version ?'),
-   ('sudo xctl update', "la télécharger et l'installer"),
-   ('xctl status', 'ce qui tourne maintenant')]),
+  "XeeonOS recherche les mises à jour chaque jour et vous avertit lorsqu'une nouvelle version est disponible. Vous pouvez "
+  "l'installer depuis la notification ou les Paramètres, tout en continuant à utiliser l'ordinateur. Une fois l'opération "
+  'terminée, redémarrez pour appliquer la mise à jour.',
+  [('xctl update --check', 'vérifie si une mise à jour est disponible'),
+   ('sudo xctl update', 'télécharge et installe la mise à jour'),
+   ('xctl status', 'affiche la version utilisée')]),
  ('channels',
   'Stable ou testing',
-  'Si votre ordinateur vous sert à travailler ou à étudier, restez sur stable. Sur testing, les nouveautés arrivent plus tôt '
-  "mais elles sont moins éprouvées. Vous pouvez changer quand vous voulez : le passage se fait dès que l'autre canal a une "
-  'version plus récente que la vôtre.',
-  [('xctl channel', 'afficher le canal'), ('sudo xctl channel set testing', 'passer à testing')]),
+  'Le canal stable est recommandé pour un usage quotidien. Le canal testing reçoit les nouveautés plus tôt, mais peut contenir '
+  'des erreurs. Vous pouvez changer de canal à tout moment : le passage a lieu lorsque le canal sélectionné propose une version '
+  'plus récente que celle installée.',
+  [('xctl channel', 'affiche le canal utilisé'), ('sudo xctl channel set testing', 'sélectionne le canal testing')]),
  ('apps',
   'Installer des applis',
-  "Ouvrez Logiciels, cherchez l'appli qu'il vous faut et installez-la. Ensuite, elle se met à jour toute seule.",
+  "Ouvrez Logiciels, recherchez l'appli souhaitée et cliquez sur Installer. Les applis sont mises à jour automatiquement et "
+  'restent séparées du système.',
   []),
  ('extensions',
   'Extensions',
-  'Elles sont dans Paramètres > Système > Extensions. Activez-en une et utilisez-la tout de suite. Si elle contient des pilotes, '
-  "il faut d'abord redémarrer.",
-  [('xctl extensions list', 'installées et disponibles'), ('sudo xctl extensions enable printing', 'en activer une')]),
+  'Les extensions ajoutent des pilotes et des outils au système. Pour en activer une, ouvrez Paramètres > Système > Extensions. '
+  "Elle est disponible immédiatement, sauf si elle contient des pilotes : dans ce cas, vous devez redémarrer l'ordinateur.",
+  [('xctl extensions list', 'liste les extensions'), ('sudo xctl extensions enable printing', 'active une extension')]),
  ('sharing',
   'Partager des fichiers',
-  "Activez l'extension Partage. Ensuite, faites un clic droit sur un fichier et choisissez Partager. Quand on vous envoie "
-  "quelque chose, XeeonOS vous demande si vous l'acceptez et le range dans Téléchargements.",
+  "Pour envoyer un fichier aux appareils proches, activez l'extension Partage. Faites un clic droit sur le fichier, choisissez "
+  "Partager et sélectionnez l'appareil. Lorsque vous recevez un fichier, une confirmation vous est demandée, puis le fichier est "
+  'enregistré dans Téléchargements.',
   []),
  ('back',
   'Revenir en arrière',
-  'La nouvelle version ne vous plaît pas ? Revenez à la précédente. Avant chaque mise à jour, XeeonOS enregistre un instantané '
-  'de vos réglages et de vos fichiers, pour que vous ayez toujours un point de retour.',
-  [('sudo xctl rollback', 'démarrer la version précédente')]),
+  'Si une nouvelle version pose problème, vous pouvez revenir à la précédente. De plus, un instantané de vos réglages et de vos '
+  'fichiers est créé automatiquement avant chaque mise à jour. Vous pouvez le restaurer depuis la récupération.',
+  [('sudo xctl rollback', 'revient à la version précédente')]),
  ('recovery',
   'Récupération',
-  "C'est là qu'il faut aller quand l'ordinateur fait des siennes. Ouvrez-la depuis le menu de démarrage ou dans Paramètres > "
-  'Système > Démarrage et récupération. Vous pourrez revenir en arrière, réinstaller, ouvrir un terminal ou tout effacer.',
-  [('sudo xctl recovery', 'redémarrer en récupération')]),
+  "La récupération permet de réparer le système sans clé USB. Pour l'ouvrir, allez dans Paramètres > Système > Démarrage et "
+  'récupération, ou maintenez la touche Espace enfoncée au démarrage et sélectionnez Recovery dans le menu. Vous pouvez revenir '
+  'à la version précédente, restaurer un instantané, réinstaller XeeonOS, ouvrir un terminal ou effacer toutes les données.',
+  [('sudo xctl recovery', 'redémarre en récupération')]),
  ('encryption',
   'Mot de passe du disque',
-  'Sans mot de passe, celui qui vole votre disque peut lire vos fichiers. Activez-le et gardez la clé de récupération en lieu '
-  'sûr : vous en aurez besoin si vous oubliez le mot de passe un jour.',
-  [('sudo xctl encryption on', 'mot de passe et clé de récupération'),
-   ('sudo xctl encryption tpm on', 'la puce de sécurité déverrouille le disque')]),
+  "Si vous ne définissez pas de mot de passe du disque, toute personne ayant un accès physique à l'ordinateur peut lire vos "
+  "fichiers. Lorsque vous l'activez, vous recevez une clé de récupération : conservez-la en lieu sûr, car elle permet de "
+  'déverrouiller le disque si vous oubliez le mot de passe.',
+  [('sudo xctl encryption on', 'active le mot de passe du disque'),
+   ('sudo xctl encryption tpm on', 'active le déverrouillage par le TPM')]),
  ('help',
   "Obtenir de l'aide",
-  "Allez dans Paramètres > Système > Démarrage et récupération et choisissez Créer un rapport. Il contient ce qu'il nous faut "
-  "pour comprendre ce qui s'est passé. Joignez-le à un nouveau ticket sur GitHub.",
-  [('sudo xctl report', 'enregistrer un rapport dans votre dossier personnel')])],
+  'En cas de problème, vous pouvez créer un rapport contenant les informations utiles pour en trouver la cause. Ouvrez '
+  'Paramètres > Système > Démarrage et récupération, cliquez sur Créer un rapport et joignez le fichier à un nouveau ticket sur '
+  'GitHub.',
+  [('sudo xctl report', 'enregistre un rapport dans le dossier personnel')])],
 tech={'name': 'Architecture',
- 'h': 'Comment XeeonOS est fait.',
- 'lead': "Cette partie est pour ceux qui aiment regarder sous le capot. L'idée de départ est simple : le système est d'un côté, "
-         "vos affaires de l'autre.",
- 'map_h': 'Qui est où.',
- 'map_p': 'Le système est le même sur tous les ordinateurs, et aucun programme ne peut le modifier. Vos données sont à part, et '
-          "les mises à jour n'y touchent pas.",
+ 'h': "L'architecture de XeeonOS.",
+ 'lead': 'Cette section décrit la conception de XeeonOS. Le système est en lecture seule et identique sur chaque ordinateur, '
+         'tandis que les données des utilisateurs se trouvent dans une partition séparée.',
+ 'map_h': "Vue d'ensemble.",
+ 'map_p': 'Les programmes ne peuvent pas modifier le système, qui est entièrement remplacé à chaque mise à jour. Les données des '
+          'utilisateurs sont conservées.',
  'sys': ('Système',
-         "En lecture seule, mis à jour d'un seul bloc",
+         'En lecture seule, remplacé à chaque mise à jour',
          [('Bureau', 'GNOME sur Wayland, XeeonOS Shell, Dock'),
           ('Extensions', 'Images en lecture seule superposées à /usr'),
           ('Services', 'systemd, NetworkManager, PipeWire, pare-feu'),
           ('xctl', "L'outil de XeeonOS pour mettre à jour, revenir en arrière et récupérer")]),
  'data': ('Vos données',
-          'Vous les modifiez, elles restent à chaque mise à jour',
+          'Modifiables, conservées à chaque mise à jour',
           [('Applis', 'Flatpak, isolées et mises à jour à part'),
            ('/home', 'Vos fichiers'),
            ('/etc', 'Seulement les réglages que vous changez'),
@@ -207,66 +216,71 @@ tech={'name': 'Architecture',
           [('Noyau Linux', 'Dans un seul fichier signé, avec initrd et paramètres'),
            ('systemd-boot', 'Choisit la version et compte les essais'),
            ('UEFI', 'Avec Secure Boot activé, ne lance que des logiciels signés')]),
- 'disk_h': 'Deux systèmes, un seul disque.',
- 'disk_p': "Le disque a de la place pour deux versions du système. Pendant que vous utilisez l'une, l'autre peut être mise à "
-           'jour. Vos données ont leur propre partition.',
+ 'disk_h': 'Partitions du disque.',
+ 'disk_p': "Le disque contient deux partitions système. L'une contient la version utilisée, l'autre reçoit la mise à jour "
+           'suivante. Les données se trouvent dans une partition séparée.',
  'disk': [('ESP', '1 Go', 'systemd-boot et un noyau par version'),
           ('/usr A', '8 Go', 'La version utilisée'),
           ('/usr B', '8 Go', 'La version précédente, ou la prochaine'),
           ('Données', 'Le reste du disque', '/etc, /var et /home')],
  'disk_pts': [('erofs et dm-verity',
-               "Le système est un système de fichiers compressé, en lecture seule. Le noyau vérifie chaque bloc qu'il lit, et si "
-               "quelqu'un l'a modifié, il ne l'utilise pas."),
+               'Le système est un système de fichiers compressé en lecture seule. Le noyau vérifie chaque bloc à la lecture et '
+               'rejette ceux qui ont été modifiés.'),
               ('Btrfs',
-               "C'est là que sont vos données. Avant chaque mise à jour, XeeonOS crée un instantané, et il garde les trois "
-               'derniers.'),
+               'La partition des données utilise Btrfs. Un instantané est créé automatiquement avant chaque mise à jour. Les '
+               'trois plus récents sont conservés.'),
               ('LUKS2',
-               "La partition des données est toujours chiffrée, mais ce qui la protège vraiment, c'est le mot de passe du "
-               "disque. Tant que vous ne l'activez pas, celui qui a le disque peut la lire.")],
- 'boot_h': "Ce qui se passe quand vous l'allumez.",
- 'boot_p': 'Avant de passer la main, chaque élément vérifie le suivant. Avec Secure Boot activé, cela commence dès le firmware.',
+               'La partition des données est toujours chiffrée, mais sans mot de passe du disque elle est déverrouillée '
+               "automatiquement au démarrage. Dans ce cas, toute personne ayant un accès physique à l'ordinateur peut lire les "
+               'données.')],
+ 'boot_h': 'Processus de démarrage.',
+ 'boot_p': 'Chaque composant vérifie le suivant avant de le lancer. Si Secure Boot est activé, la vérification commence dans le '
+           'firmware.',
  'boot': [('UEFI', 'Vérifie la signature du chargeur de démarrage.'),
-          ('systemd-boot', 'Choisit la version la plus récente qui fonctionne.'),
-          ('Noyau', "Un fichier signé, qui contient l'empreinte de son /usr."),
-          ('/usr', "S'ouvre seulement si l'empreinte correspond."),
-          ('Extensions', 'Ajoutées avant le démarrage des pilotes.'),
-          ('Bureau', 'Si vous le voyez, tout a marché.')],
- 'upd_h': 'Comment il se met à jour.',
- 'upd_p': "La version que vous utilisez n'est pas touchée.",
+          ('systemd-boot', 'Sélectionne la version la plus récente qui démarre correctement.'),
+          ('Noyau', "Fichier signé contenant l'empreinte de sa propre partition /usr."),
+          ('/usr', "Montée uniquement si elle correspond à l'empreinte."),
+          ('Extensions', 'Ajoutées au système avant le chargement des pilotes.'),
+          ('Bureau', 'Une fois chargé, le démarrage est considéré comme réussi.')],
+ 'upd_h': 'Processus de mise à jour.',
+ 'upd_p': 'La mise à jour ne modifie pas la version utilisée.',
  'upd': [('Vérifier', 'Télécharge la liste des fichiers et vérifie sa signature.'),
-         ('Télécharger', 'Prend seulement les parties de /usr qui ont changé.'),
-         ('Écrire', "Met la nouvelle version dans la partition qui n'est pas utilisée à ce moment-là."),
-         ('Essayer', 'Au redémarrage, la nouvelle version a trois essais pour démarrer.')],
+         ('Télécharger', 'Télécharge uniquement les parties de /usr qui ont changé.'),
+         ('Écrire', "Écrit la nouvelle version dans la partition qui n'est pas utilisée à ce moment-là."),
+         ('Essayer', 'Après le redémarrage, la nouvelle version dispose de trois tentatives.')],
  'ok': ('Si elle démarre',
-        'Vous utilisez maintenant la nouvelle. La précédente reste sur le disque, au cas où vous voudriez y revenir.'),
- 'ko': ('Sinon', "Après trois essais, l'ordinateur revient tout seul à la version précédente."),
- 'in_h': 'Et tout le reste.',
+        'La nouvelle version devient la version utilisée. La précédente reste sur le disque et vous pouvez y revenir à tout '
+        'moment.'),
+ 'ko': ('Sinon', "Après trois tentatives infructueuses, l'ordinateur revient automatiquement à la version précédente."),
+ 'in_h': 'Composants du système.',
  'in_pts': [('Extensions',
-             'Chacune est une image signée, faite pour une version précise de XeeonOS. Quand vous la retirez, /usr redevient '
-             'comme avant.'),
+             'Chaque extension est une image signée, créée pour une version précise de XeeonOS. Lorsque vous la désactivez, /usr '
+             "revient à son état d'origine."),
             ('Pare-feu',
-             "C'est une table nftables qui refuse toutes les connexions entrantes. Les extensions ouvrent seulement les ports "
-             "qu'il leur faut, et seulement sur le réseau local."),
+             'Une table nftables bloque les connexions entrantes. Les extensions ouvrent uniquement les ports nécessaires, et '
+             'uniquement sur le réseau local.'),
             ('Récupération',
-             "Chaque version a la sienne, dans le même noyau signé. Elle démarre sans extensions et demande le mot de passe d'un "
-             'administrateur.'),
+             'Chaque version inclut sa propre récupération, contenue dans le même noyau signé. Elle démarre sans extensions et '
+             "demande le mot de passe d'un administrateur."),
             ('TPM',
-             "Si le mot de passe du disque et Secure Boot sont activés, la puce peut garder une clé. Elle s'en sert pour ouvrir "
-             "le disque seulement si c'est XeeonOS qui a démarré."),
+             'Si le mot de passe du disque et Secure Boot sont activés, la puce de sécurité peut déverrouiller le disque '
+             'automatiquement, mais uniquement au démarrage de XeeonOS.'),
             ('Processeur',
-             "L'ordonnanceur scx_lavd donne la priorité à ce que vous utilisez. S'il s'arrête, le noyau reprend le sien."),
+             "L'ordonnanceur scx_lavd donne la priorité aux applis utilisées. S'il s'arrête, celui du noyau est rétabli "
+             'automatiquement.'),
             ('Mémoire',
-             "Quand la mémoire se remplit, zram la compresse avant de recourir au disque. Les mises à jour et l'entretien "
-             'attendent que le processeur soit libre.')],
- 'build_h': 'Comment naît une version.',
- 'build_p': 'Le code est ouvert, et les machines font le travail répétitif.',
+             "Lorsque la mémoire est presque pleine, zram en compresse une partie avant d'utiliser le disque. Les mises à jour "
+             "et la maintenance s'exécutent avec la priorité la plus basse.")],
+ 'build_h': "Création d'une version.",
+ 'build_p': "Le code source est public et l'ensemble du processus est automatisé.",
  'build': [('Arch Linux',
-            "On part des paquets d'Arch Linux d'un jour précis. Sur testing, c'est en général chaque semaine. Sur stable, on "
-            "attend qu'ils aient été bien éprouvés, sauf s'il y a un problème de sécurité à corriger vite."),
+            "Les paquets d'Arch Linux d'une date précise sont utilisés. Sur le canal testing, ils sont généralement mis à jour "
+            'chaque semaine. Sur le canal stable, ils le sont après une période de test adaptée, sauf en cas de correction de '
+            'sécurité urgente.'),
            ('mkosi', 'Réunit système, bureau et noyau dans une seule image.'),
-           ('Tests', "L'image est installée, mise à jour et restaurée sur des machines virtuelles."),
-           ('Signature', 'Si tout a marché, elle est signée et publiée dans son canal.')],
- 'parts_h': 'Ce que nous utilisons.',
+           ('Tests', "L'image est installée, mise à jour et restaurée dans des machines virtuelles."),
+           ('Signature', 'Si tous les tests réussissent, la version est signée et publiée dans son canal.')],
+ 'parts_h': 'Technologies utilisées.',
  'parts': ['Base',
            'Noyau',
            'Démarrage',
