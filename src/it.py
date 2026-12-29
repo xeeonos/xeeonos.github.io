@@ -159,8 +159,7 @@ topics=[('first',
   'Estensioni',
   'Le estensioni aggiungono al sistema driver e strumenti. Per attivarne una, apri Impostazioni > Sistema > Estensioni. È '
   'disponibile subito, tranne se contiene driver: in questo caso devi riavviare il computer.',
-  [('xctl extensions list', 'elenca le estensioni'),
-   ('sudo xctl extensions enable printing', "attiva un'estensione")]),
+  [('xctl extensions list', 'elenca le estensioni'), ('sudo xctl extensions enable printing', "attiva un'estensione")]),
  ('sharing',
   'Condividere file',
   "Per inviare un file ai dispositivi vicini, attiva l'estensione Condivisione. Fai clic destro sul file, scegli Condividi e "
@@ -174,8 +173,9 @@ topics=[('first',
  ('recovery',
   'Recovery',
   'La Recovery permette di riparare il sistema senza una chiavetta USB. Per aprirla, vai in Impostazioni > Sistema > Avvio e '
-  "ripristino, oppure tieni premuto Spazio all'accensione e selezionala nel menu di avvio. Puoi tornare alla versione "
-  "precedente, ripristinare un'istantanea, reinstallare XeeonOS, aprire un terminale o cancellare tutti i dati.",
+  "ripristino. A seconda del computer, puoi anche tenere premuto Spazio all'accensione e selezionarla nel menu di avvio. Puoi "
+  "tornare alla versione precedente, ripristinare un'istantanea, reinstallare XeeonOS, aprire un terminale o cancellare tutti i "
+  'dati.',
   [('sudo xctl recovery', 'riavvia nella Recovery')]),
  ('encryption',
   'Password del disco',

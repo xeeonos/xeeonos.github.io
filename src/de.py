@@ -180,9 +180,9 @@ topics=[('first',
  ('recovery',
   'Wiederherstellung',
   'Mit der Wiederherstellung kannst du das System ohne USB-Stick reparieren. Öffne sie unter Einstellungen > System > Start und '
-  'Wiederherstellung, oder halte beim Einschalten die Leertaste gedrückt und wähle Recovery im Startmenü aus. Du kannst zur '
-  'vorherigen Version zurückkehren, einen Schnappschuss wiederherstellen, XeeonOS neu installieren, ein Terminal öffnen oder '
-  'alle Daten löschen.',
+  'Wiederherstellung. Je nach Computer kannst du auch beim Einschalten die Leertaste gedrückt halten und Recovery im Startmenü '
+  'auswählen. Du kannst zur vorherigen Version zurückkehren, einen Schnappschuss wiederherstellen, XeeonOS neu installieren, ein '
+  'Terminal öffnen oder alle Daten löschen.',
   [('sudo xctl recovery', 'startet in die Wiederherstellung')]),
  ('encryption',
   'Laufwerkspasswort',

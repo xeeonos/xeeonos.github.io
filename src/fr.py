@@ -177,8 +177,9 @@ topics=[('first',
  ('recovery',
   'Récupération',
   "La récupération permet de réparer le système sans clé USB. Pour l'ouvrir, allez dans Paramètres > Système > Démarrage et "
-  'récupération, ou maintenez la touche Espace enfoncée au démarrage et sélectionnez Recovery dans le menu. Vous pouvez revenir '
-  'à la version précédente, restaurer un instantané, réinstaller XeeonOS, ouvrir un terminal ou effacer toutes les données.',
+  "récupération. Selon l'ordinateur, vous pouvez aussi maintenir la touche Espace enfoncée au démarrage et sélectionner Recovery "
+  'dans le menu. Vous pouvez revenir à la version précédente, restaurer un instantané, réinstaller XeeonOS, ouvrir un terminal '
+  'ou effacer toutes les données.',
   [('sudo xctl recovery', 'redémarre en récupération')]),
  ('encryption',
   'Mot de passe du disque',

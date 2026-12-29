@@ -157,8 +157,7 @@ topics=[('first',
   'Extensions',
   'Extensions add drivers and tools to the system. To turn one on, open Settings > System > Extensions. It is available '
   'immediately, unless it contains drivers: in that case, you need to restart the computer.',
-  [('xctl extensions list', 'list the extensions'),
-   ('sudo xctl extensions enable printing', 'turn on an extension')]),
+  [('xctl extensions list', 'list the extensions'), ('sudo xctl extensions enable printing', 'turn on an extension')]),
  ('sharing',
   'Sharing files',
   'To send a file to nearby devices, turn on the Sharing extension. Right-click the file, choose Share and select the device. '
@@ -171,9 +170,9 @@ topics=[('first',
   [('sudo xctl rollback', 'go back to the previous version')]),
  ('recovery',
   'Recovery',
-  'Recovery lets you repair the system without a USB stick. To open it, go to Settings > System > Startup & Recovery, or hold '
-  'Space while the computer starts and select it in the boot menu. You can go back to the previous version, restore a snapshot, '
-  'reinstall XeeonOS, open a terminal or erase all data.',
+  'Recovery lets you repair the system without a USB stick. To open it, go to Settings > System > Startup & Recovery. Depending '
+  'on the computer, you can also hold Space while it starts and select Recovery in the boot menu. You can go back to the '
+  'previous version, restore a snapshot, reinstall XeeonOS, open a terminal or erase all data.',
   [('sudo xctl recovery', 'restart into Recovery')]),
  ('encryption',
   'Disk password',

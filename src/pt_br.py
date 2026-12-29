@@ -170,9 +170,9 @@ topics=[('first',
  ('recovery',
   'Recuperação',
   'A recuperação permite reparar o sistema sem um pendrive. Para abri-la, acesse Configurações > Sistema > Inicialização e '
-  'recuperação, ou mantenha a tecla Espaço pressionada ao ligar o computador e selecione Recovery no menu de inicialização. Você '
-  'pode voltar para a versão anterior, restaurar um instantâneo, reinstalar o XeeonOS, abrir um terminal ou apagar todos os '
-  'dados.',
+  'recuperação. Dependendo do computador, você também pode manter a tecla Espaço pressionada ao ligá-lo e selecionar Recovery no '
+  'menu de inicialização. Você pode voltar para a versão anterior, restaurar um instantâneo, reinstalar o XeeonOS, abrir um '
+  'terminal ou apagar todos os dados.',
   [('sudo xctl recovery', 'reinicia na recuperação')]),
  ('encryption',
   'Senha do disco',

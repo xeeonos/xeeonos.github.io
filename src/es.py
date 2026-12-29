@@ -171,9 +171,9 @@ topics=[('first',
  ('recovery',
   'Recuperación',
   'La recuperación permite reparar el sistema sin una memoria USB. Para abrirla, ve a Configuración > Sistema > Inicio y '
-  'recuperación, o mantén pulsada la barra espaciadora al encender el ordenador y selecciona Recovery en el menú de arranque. '
-  'Puedes volver a la versión anterior, restaurar una instantánea, reinstalar XeeonOS, abrir una terminal o borrar todos los '
-  'datos.',
+  'recuperación. Según el ordenador, también puedes mantener pulsada la barra espaciadora al encenderlo y seleccionar Recovery '
+  'en el menú de arranque. Puedes volver a la versión anterior, restaurar una instantánea, reinstalar XeeonOS, abrir una '
+  'terminal o borrar todos los datos.',
   [('sudo xctl recovery', 'reinicia en la recuperación')]),
  ('encryption',
   'Contraseña del disco',
