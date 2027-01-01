@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+import sys,json
+a=sys.argv[1:]
+def x(n,t,i,d,on=None,live=True,inc=False):
+    e=dict(name=n,title=t,icon=i,description=d,special=False,live=live,requires=[],conflicts=[])
+    if on is not None: e.update(on=on,running=on,downloaded=True,included=inc,local=False)
+    return e
+if a[:2]==["status","--json"]:
+    print(json.dumps(dict(version="27.0-1S50",build="20270101",build_code="1S50",snapshot="2026/12/27",channel="stable",check_interval="daily",
+     update=dict(available=None,installed=None,previous=None),
+     encryption=dict(encrypted=True,password=True,tpm=True,tpm_possible=True),secure_boot="on",
+     firewall=dict(active=True,open=[],extensions=[dict(name="xshare",ports=["53317/tcp","53317/udp"],from_ports=[],local=True)]),
+     ssh=dict(running=False,enabled=False,port_open=False),boot_menu_seconds=0,hibernate=dict(hours=2,possible=True),health=[],
+     snapshots=["2027-01-04-daily","2027-01-05-daily","2027-01-06-daily"],packages=912)))
+elif a[:3]==["extensions","list","--json"]:
+    print(json.dumps(dict(version="27.0-1S50",note=None,installed=[
+      x("cuda","NVIDIA CUDA","applications-science-symbolic","NVIDIA CUDA toolkit: nvcc, CUDA libraries, headers (several GB)",False,False),
+      x("dev-tools","Developer Tools","applications-engineering-symbolic","Developer tools: GCC, make, CMake, Meson, GDB and the system headers",True),
+      x("distrobox","Distrobox","utilities-terminal-symbolic","Distrobox: other distributions in a container, with podman",False),
+      x("docker","Docker","network-server-symbolic","Docker: the Docker engine, Compose and Buildx",False),
+      x("flatpak","Flatpak","package-x-generic-symbolic","Applications from Flathub",True,True,True),
+      x("gaming","Gaming","input-gaming-symbolic","Gaming: GameMode, no split-lock slowdown",True),
+      x("libvirt","Virtual Machines","computer-symbolic","Libvirt and QEMU/KVM host for virt-manager Flatpak",False,False),
+      x("nvidia","NVIDIA Driver","video-display-symbolic","NVIDIA driver (open kernel modules, GTX 16xx / RTX 20xx and newer)",False,False),
+      x("podman","Podman","network-server-symbolic","Podman: containers without root",True),
+      x("printing","Printing","printer-symbolic","Printers, in Settings and in every application",True,True,True),
+      x("rocm","AMD ROCm","applications-science-symbolic","AMD ROCm: HIP and OpenCL runtimes, rocminfo, rocm-smi",False,False),
+      x("rocm-sdk","AMD ROCm SDK","applications-engineering-symbolic","AMD ROCm SDK: hipcc, HIP and OpenCL SDKs, math libraries, headers",False,False),
+      x("scanner","Scanner","scanner-symbolic","Scanners: SANE, driverless scanning (network and USB), Document Scanner",True,True,True),
+      x("thermald","Intel Thermal Daemon","power-profile-balanced-symbolic","thermald: keeps Intel processors cool before they slow down",True),
+      x("thinkpad-t14-amd-touchpad","ThinkPad Touchpad","input-touchpad-symbolic","ThinkPad T14/P14s AMD, E495 and T495 touchpad over SMBus",False,False),
+      x("tlp","TLP Power Saving","power-profile-power-saver-symbolic","TLP: advanced power saving for laptops (replaces the GNOME power modes)",False),
+      x("xshare","Sharing","send-to-symbolic","Sharing: send and receive files with the devices nearby (LocalSend compatible)",True,False)],
+     available=[])))
+elif a[:2]==["setup","--info"]:
+    print(json.dumps(dict(languages=[dict(locale=l,name=n,keyboard=k) for l,n,k in [("en_US.UTF-8","English","us"),("it_IT.UTF-8","Italiano","it"),("de_DE.UTF-8","Deutsch","de"),("fr_FR.UTF-8","Français","fr"),("es_ES.UTF-8","Español","es"),("pt_BR.UTF-8","Português (Brasil)","br")]],
+      keyboards=[dict(id=k,name=n) for k,n in [("us","English (US)"),("it","Italian"),("de","German"),("fr","French"),("es","Spanish"),("br","Portuguese (Brazil)")]])))
+elif a[:2]==["install-system","--check"]: print(json.dumps(dict(items=[],systems=[])))
+elif a[:2]==["install-system","--list-disks"]:
+    G=10**9
+    print(json.dumps(dict(version="27.0-1S50",min_size=24*2**30,download=False,disks=[
+     dict(path="/dev/nvme0n1",node="nvme0n1",model="Lumen NVMe SSD",size=1000*G,transport="nvme",partitions=[],free=1000*G,gpt=True,failing=False,items=[]),
+     dict(path="/dev/sda",node="sda",model="Portable SSD",size=500*G,transport="usb",partitions=[],free=500*G,gpt=True,failing=False,items=[])])))
+elif a[:1]==["update"]: print("XeeonOS is up to date")
+sys.exit(0)

@@ -1,0 +1,1 @@
+docker rm -f lab >/dev/null 2>&1; docker run -d --name lab --hostname aurora --privileged --cgroupns private --shm-size 1g -v /tmp/lab:/lab -v /tmp/src:/src --tmpfs /run --tmpfs /tmp xeelab bash /lab/init.sh; sleep 6; docker logs lab 2>&1 | tail -${1:-5}
